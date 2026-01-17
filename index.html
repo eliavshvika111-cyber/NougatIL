@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NougatIL | חנות השרת</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<audio id="loading-music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" loop prefetch></audio>
+
+<div id="loading-screen">
+    <div class="loader-content">
+        <div class="spinner"></div>
+        <h2 class="loading-text">NougatIL Store</h2>
+        <p>טוען נתונים...</p>
+    </div>
+</div>
+
+<div class="store">
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-shopping-cart" style="font-size: 1.5rem; color: #007bff;"></i>
+            <h2>חנות השרת</h2>
+        </div>
+        
+        <ul>
+            <li onclick="showCategory('home')"><i class="fas fa-home"></i> דף הבית</li>
+            <li onclick="showCategory('vip')"><i class="fas fa-crown"></i> חבילות VIP</li>
+            <li onclick="showCategory('gangs')"><i class="fas fa-users"></i> סלוטים</li>
+            <li onclick="showCategory('gangs-kg')"><i class="fas fa-weight-hanging"></i> קילו בסטאש</li>
+            <li onclick="showCategory('unban')"><i class="fas fa-unlock-alt"></i> הורדת באן</li>
+            <li onclick="showCategory('ped')"><i class="fas fa-user-tag"></i> PED מותאם</li>
+            <li onclick="showCategory('vehicles')"><i class="fas fa-car"></i> רכבים מותאמים</li>
+            <li onclick="showCategory('history')"><i class="fas fa-history"></i> היסטוריית רכישות</li>
+            
+            <li class="discord-link" onclick="window.open('https://discord.gg/amYF7nDXvY', '_blank')">
+                <i class="fab fa-discord"></i> הדיסקורד שלנו
+            </li>
+        </ul>
+
+        <div class="cart">
+            <h2>🛒 עגלה (<span id="cart-count">0</span>)</h2>
+            <div id="cart-items"></div>
+
+            <div class="cart-total">
+                סה״כ: <span id="cart-total">0.00 USD</span>
+            </div>
+
+            <button class="checkout-btn" onclick="goToDiscordCheckout()">
+                <i class="fas fa-check-circle"></i> מעבר לתשלום
+            </button>
+
+            <button class="clear-cart-btn" onclick="clearCart()">
+                <i class="fas fa-trash-alt"></i> נקה עגלה
+            </button>
+        </div>
+    </aside>
+
+    <main class="content">
+
+        <section id="home" class="category active">
+            <h1>ברוכים הבאים לחנות השרת</h1>
+
+            <div class="shop-rating-summary home-box">
+                <h3>⭐ דירוג הקהילה</h3>
+                <div class="stars-average">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span>4.9/5 (על בסיס 142 ביקורות)</span>
+                </div>
+            </div>
+
+            <div class="home-box">
+                <p>
+                    <strong>ברוכים הבאים לחנות הרשמית של השרת 🎮</strong><br><br>
+                    • חבילות VIP יוקרתיות<br>
+                    • שדרוגים ותוספות לגאנגים<br>
+                    • רכבים ו־PED מותאמים אישית<br>
+                    • שירותי הורדת באן מהירה<br><br>
+                    <small>⚠️ כל רכישה נבדקת ומטופלת באופן ידני ע״י צוות השרת</small>
+                </p>
+            </div>
+
+            <div class="home-box">
+                <h3>🎯 מה מיוחד בחנות שלנו?</h3>
+                <p>
+                    <i class="fas fa-gift" style="color: #ff4d4d;"></i> קנייה כמתנה לשחקן אחר<br>
+                    <i class="fas fa-star" style="color: #ffd700;"></i> צבירת נקודות על כל רכישה<br>
+                    <i class="fas fa-history" style="color: #4db8ff;"></i> תיעוד רכישות מלא בדיסקורד
+                </p>
+            </div>
+        </section>
+
+        <section id="history" class="category">
+            <h1>📜 היסטוריית הרכישות שלך</h1>
+            <div id="history-list">
+                <div class="home-box">טוען היסטוריה...</div>
+            </div>
+        </section>
+
+        <section id="vip" class="category">
+            <h1>חבילות VIP</h1>
+            <div class="item">
+                <h3>VIP 1</h3>
+                <div class="item-rating">
+                    <i class="fas fa-star" onclick="sendRating('VIP 1', 1)"></i><i class="fas fa-star" onclick="sendRating('VIP 1', 2)"></i><i class="fas fa-star" onclick="sendRating('VIP 1', 3)"></i><i class="fas fa-star" onclick="sendRating('VIP 1', 4)"></i><i class="fas fa-star" onclick="sendRating('VIP 1', 5)"></i> 
+                    <small>(24)</small>
+                </div>
+                <span class="price">USD 2.50</span>
+                <input class="gift-input" placeholder="🎁 שלח במתנה לשחקן (אופציונלי)">
+                <button onclick="addToCartWithGift(this,'VIP 1',2.5)">הוסף לעגלה</button>
+            </div>
+            <div class="item">
+                <h3>VIP 2</h3>
+                <div class="item-rating">
+                    <i class="fas fa-star" onclick="sendRating('VIP 2', 1)"></i><i class="fas fa-star" onclick="sendRating('VIP 2', 2)"></i><i class="fas fa-star" onclick="sendRating('VIP 2', 3)"></i><i class="fas fa-star" onclick="sendRating('VIP 2', 4)"></i><i class="fas fa-star" onclick="sendRating('VIP 2', 5)"></i> 
+                    <small>(18)</small>
+                </div>
+                <span class="price">USD 5.00</span>
+                <input class="gift-input" placeholder="🎁 שלח במתנה לשחקן (אופציונלי)">
+                <button onclick="addToCartWithGift(this,'VIP 2',5)">הוסף לעגלה</button>
+            </div>
+            <div class="item">
+                <h3>VIP 3</h3>
+                <div class="item-rating">
+                    <i class="fas fa-star" onclick="sendRating('VIP 3', 1)"></i><i class="fas fa-star" onclick="sendRating('VIP 3', 2)"></i><i class="fas fa-star" onclick="sendRating('VIP 3', 3)"></i><i class="fas fa-star" onclick="sendRating('VIP 3', 4)"></i><i class="fas fa-star" onclick="sendRating('VIP 3', 5)"></i> 
+                    <small>(31)</small>
+                </div>
+                <span class="price">USD 7.50</span>
+                <input class="gift-input" placeholder="🎁 שלח במתנה לשחקן (אופציונלי)">
+                <button onclick="addToCartWithGift(this,'VIP 3',7.5)">הוסף לעגלה</button>
+            </div>
+        </section>
+
+        <section id="gangs" class="category">
+            <h1>גאנגים – סלוטים</h1>
+            <div class="item">
+                <h3>סלוטים לגאנג</h3>
+                <div class="item-rating">
+                    <i class="fas fa-star" onclick="sendRating('Gang Slots', 1)"></i><i class="fas fa-star" onclick="sendRating('Gang Slots', 2)"></i><i class="fas fa-star" onclick="sendRating('Gang Slots', 3)"></i><i class="fas fa-star" onclick="sendRating('Gang Slots', 4)"></i><i class="fas fa-star-half-alt" onclick="sendRating('Gang Slots', 5)"></i> 
+                    <small>(42)</small>
+                </div>
+                <select onchange="updateGangPrice(this)">
+                    <option value="2">+10 סלוטים</option>
+                    <option value="4">+25 סלוטים</option>
+                    <option value="6">+50 סלוטים</option>
+                </select>
+                <span class="price">USD 2.00</span>
+                <input class="gift-input" placeholder="🎁 שלח במתנה (אופציונלי)">
+                <button onclick="addToCartWithGift(this,'Gang Slots',2)">הוסף לעגלה</button>
+            </div>
+        </section>
+
+        <section id="gangs-kg" class="category">
+            <h1>גאנגים – משקל (KG)</h1>
+            <div class="item">
+                <h3>משקל נוסף</h3>
+                <div class="item-rating">
+                    <i class="fas fa-star" onclick="sendRating('Gang KG', 1)"></i><i class="fas fa-star" onclick="sendRating('Gang KG', 2)"></i><i class="fas fa-star" onclick="sendRating('Gang KG', 3)"></i><i class="fas fa-star" onclick="sendRating('Gang KG', 4)"></i><i class="fas fa-star" onclick="sendRating('Gang KG', 5)"></i> 
+                    <small>(15)</small>
+                </div>
+                <select onchange="updateGangKGPrice(this)">
+                    <option value="2">+50 KG</option>
+                    <option value="3.5">+100 KG</option>
+                    <option value="5">+200 KG</option>
+                </select>
+                <span class="price">USD 2.00</span>
+                <input class="gift-input" placeholder="🎁 שלח במתנה (אופציונלי)">
+                <button onclick="addGangKGToCart(this)">הוסף לעגלה</button>
+            </div>
+        </section>
+
+        <section id="unban" class="category">
+            <h1>הורדת באן</h1>
+            <div class="item">
+                <h3>Unban Cheater</h3>
+                <div class="item-rating">
+                    <i class="fas fa-star" onclick="sendRating('Unban Cheater', 1)"></i><i class="fas fa-star" onclick="sendRating('Unban Cheater', 2)"></i><i class="fas fa-star" onclick="sendRating('Unban Cheater', 3)"></i><i class="fas fa-star" onclick="sendRating('Unban Cheater', 4)"></i><i class="fas fa-star-half-alt" onclick="sendRating('Unban Cheater', 5)"></i> 
+                    <small>(9)</small>
+                </div>
+                <span class="price">USD 9.00</span>
+                <input class="gift-input" placeholder="🎁 שלח במתנה לשחקן (אופציונלי)">
+                <button onclick="addToCart('Unban Cheater',9)">הוסף לעגלה</button>
+            </div>
+            <div class="item">
+                <h3>Unban 10+</h3>
+                <div class="item-rating">
+                    <i class="fas fa-star" onclick="sendRating('Unban 10+', 1)"></i><i class="fas fa-star" onclick="sendRating('Unban 10+', 2)"></i><i class="fas fa-star" onclick="sendRating('Unban 10+', 3)"></i><i class="fas fa-star" onclick="sendRating('Unban 10+', 4)"></i><i class="fas fa-star" onclick="sendRating('Unban 10+', 5)"></i> 
+                    <small>(5)</small>
+                </div>
+                <span class="price">USD 6.00</span>
+                <input class="gift-input" placeholder="🎁 שלח במתנה לשחקן (אופציונלי)">
+                <button onclick="addToCart('Unban 10+',6)">הוסף לעגלה</button>
+            </div>
+        </section>
+
+        <section id="ped" class="category">
+            <h1>PED מותאם</h1>
+            <div class="item">
+                <h3>PED קסטום</h3>
+                <div class="item-rating">
+                    <i class="fas fa-star" onclick="sendRating('Custom PED', 1)"></i><i class="fas fa-star" onclick="sendRating('Custom PED', 2)"></i><i class="fas fa-star" onclick="sendRating('Custom PED', 3)"></i><i class="fas fa-star" onclick="sendRating('Custom PED', 4)"></i><i class="fas fa-star" onclick="sendRating('Custom PED', 5)"></i> 
+                    <small>(61)</small>
+                </div>
+                <span class="price">USD 4.50</span>
+                <input class="gift-input" placeholder="🎁 שלח במתנה (אופציונלי)">
+                <button onclick="addToCartWithGift(this,'Custom PED',4.5)">הוסף לעגלה</button>
+            </div>
+        </section>
+
+        <section id="vehicles" class="category">
+            <h1>רכבים מותאמים</h1>
+            <div class="item">
+                <h3>רכב מותאם</h3>
+                <div class="item-rating">
+                    <i class="fas fa-star" onclick="sendRating('Custom Vehicle', 1)"></i><i class="fas fa-star" onclick="sendRating('Custom Vehicle', 2)"></i><i class="fas fa-star" onclick="sendRating('Custom Vehicle', 3)"></i><i class="fas fa-star" onclick="sendRating('Custom Vehicle', 4)"></i><i class="fas fa-star" onclick="sendRating('Custom Vehicle', 5)"></i> 
+                    <small>(88)</small>
+                </div>
+                <span class="price">USD 3.50</span>
+                <input class="gift-input" placeholder="🎁 שלח במתנה (אופציונלי)">
+                <button onclick="addToCartWithGift(this,'Custom Vehicle',3.5)">הוסף לעגלה</button>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div class="admin-settings-gear" onclick="openAdminModal()">
+    <i class="fas fa-cog"></i>
+</div>
+
+<div id="admin-control-modal" class="payment-modal" style="display:none;">
+    <div class="payment-box">
+        <h2>ניהול חנות</h2>
+        <input type="password" id="adminControlPass" placeholder="הכנס סיסמת אדמין" class="gift-input">
+        <div style="display: flex; gap: 10px; margin-top: 10px;">
+            <button onclick="toggleShopStatus(false)" style="background: #e74c3c; flex: 1;">סגור חנות</button>
+            <button onclick="toggleShopStatus(true)" style="background: #2ecc71; flex: 1;">פתח חנות</button>
+        </div>
+        <button onclick="closeAdminModal()" class="close-btn" style="margin-top: 10px;">ביטול</button>
+    </div>
+</div>
+
+<div id="shop-lock">
+    <div class="shop-lock-box">
+        <div class="lock-icon closed">🔒</div>
+        <h1>החנות סגורה</h1>
+        <p>החנות זמנית סגורה לעדכונים, נחזור בקרוב</p>
+        
+        <div class="unlock-area">
+            <input type="password" id="adminPass" placeholder="סיסמת מנהל לפתיחה">
+            <button onclick="unlockShop()">פתח חנות</button>
+        </div>
+    </div>
+</div>
+
+<div id="payment-modal" class="payment-modal" style="display:none;">
+    <div class="payment-box">
+        <h2>בחר שיטת תשלום</h2>
+        <button onclick="payPaypal()">💙 PayPal</button>
+        <button onclick="openBit()">💳 Bit</button>
+        <button onclick="openTicket()">💵 Cash / Discord Ticket</button>
+        <button onclick="closePayment()" class="close-btn">סגור</button>
+    </div>
+</div>
+
+<div id="bitModal" class="payment-modal" style="display:none;">
+    <div class="payment-box">
+        <h2>תשלום ב-Bit</h2>
+        <img src="bit-qr.png" class="qr-image" alt="QR Code">
+        <button onclick="closeBit()">סגור</button>
+    </div>
+</div>
+
+<div id="order-summary-modal" class="payment-modal" style="display:none;">
+    <div class="payment-box">
+        <h2>🧾 סיכום רכישה</h2>
+        <div id="order-summary-items"></div>
+        <div style="font-weight:bold; margin:15px 0; font-size: 1.2rem;">
+            סה״כ: <span id="order-summary-total">0.00 USD</span>
+        </div>
+        <button onclick="confirmPayment()" class="checkout-btn">💳 המשך לתשלום</button>
+        <button onclick="document.getElementById('order-summary-modal').style.display='none'" class="close-btn">ביטול</button>
+    </div>
+</div>
+
+<div class="custom-cursor"></div>
+
+<script src="logs.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
